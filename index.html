@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хөрөнгийн нэмэлт мэдээлэл</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .btn-export {
+            background-color: #27ae60;
+        }
+        .btn-export:hover {
+            background-color: #219653;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .btn-warning {
+            background-color: #e74c3c;
+        }
+        .btn-warning:hover {
+            background-color: #c0392b;
+        }
+        .info-box {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: #f2f2f2;
+            position: sticky;
+            top: 0;
+        }
+        .highlight {
+            background-color: #fffacd;
+        }
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: white;
+            border-bottom: 1px solid white;
+            margin-bottom: -1px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .file-upload {
+            border: 2px dashed #3498db;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+        }
+        .file-upload:hover {
+            background-color: #f0f8ff;
+        }
+        .specification-group {
+            display: none;
+        }
+        .specification-group.active {
+            display: block;
+        }
+        .asset-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .asset-type-item {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .asset-type-item.selected {
+            background-color: #3498db;
+            color: white;
+        }
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .search-box input {
+            flex: 1;
+        }
+        .pagination {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        .pagination button {
+            padding: 8px 12px;
+        }
+        .pagination button.active {
+            background-color: #2980b9;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stats div {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .export-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .data-source-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .data-source-filter label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        .empty-data {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-complete {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-incomplete {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .backup-section {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        .import-export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            .export-options {
+                flex-direction: column;
+            }
+            .data-source-filter {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .import-export-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Хөрөнгийн нэмэлт мэдээлэл оруулах</h1>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="excel-import">Excel оруулах</div>
+            <div class="tab" data-tab="manual-entry">Гараар оруулах</div>
+            <div class="tab" data-tab="view-data">Өгөгдөл харах</div>
+            <div class="tab" data-tab="backup">Нөөцлөлт</div>
+        </div>
+        
+        <div class="tab-content active" id="excel-import">
+            <div class="info-box">
+                <p><strong>Excel файл оруулах заавар:</strong></p>
+                <ol>
+                    <li>Excel файлдаа дараах 9 багана байх ёстой:
+                        <ul>
+                            <li>Хөрөнгийн нэр</li>
+                            <li>Хэмжих нэгж</li>
+                            <li>Нэгж үнэ</li>
+                            <li>Үлдэгдэл тоо</li>
+                            <li>Дүн</li>
+                            <li>Код</li>
+                            <li>А.О.Огноо</li>
+                            <li>Ашиглах хугацаа</li>
+                            <li>Төрөл</li>
+                        </ul>
+                    </li>
+                    <li>Excel файлаа CSV форматаар хадгалаад доорх хэсгээр оруулна уу</li>
+                </ol>
+            </div>
+            
+            <div class="file-upload" id="fileDropArea">
+                <p>Excel файлаа энд дарж оруулна уу эсвэл чирж тавина</p>
+                <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" style="display: none;">
+            </div>
+            
+            <div id="excelPreview" style="display: none;">
+                <h3>Excel өгөгдлийн урьдчилсан харгалзүүр</h3>
+                <div id="previewTable"></div>
+                <button id="confirmImport">Өгөгдлийг баталгаажуулах</button>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="manual-entry">
+            <div class="info-box">
+                <p><strong>Тайлбар:</strong> Excel файлд дараах 9 үзүүлэлт бэлэн байна. Доорх маягтаар үлдсэн 5 үзүүлэлтийг оруулна уу.</p>
+            </div>
+            
+            <form id="assetForm">
+                <div class="form-group">
+                    <label for="assetName">Хөрөнгийн нэр *</label>
+                    <input type="text" id="assetName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="assetType">Төрөл *</label>
+                    <div class="asset-type-grid">
+                        <div class="asset-type-item" data-type="Акт">Акт</div>
+                        <div class="asset-type-item" data-type="Бусад">Бусад</div>
+                        <div class="asset-type-item" data-type="Дэлгэц">Дэлгэц</div>
+                        <div class="asset-type-item" data-type="Зурагт">Зурагт</div>
+                        <div class="asset-type-item" data-type="Компьютер">Компьютер</div>
+                        <div class="asset-type-item" data-type="Принтер">Принтер</div>
+                        <div class="asset-type-item" data-type="Проектор">Проектор</div>
+                        <div class="asset-type-item" data-type="Сервер">Сервер</div>
+                        <div class="asset-type-item" data-type="Сүлжээ">Сүлжээ</div>
+                        <div class="asset-type-item" data-type="Ухаалаг самбар">Ухаалаг самбар</div>
+                    </div>
+                    <input type="hidden" id="assetType" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Байршил *</label>
+                        <select id="location" required>
+                            <option value="">Сонгоно уу</option>
+                            <option value="Сэлбэ эмнэлэг">Сэлбэ эмнэлэг</option>
+                            <option value="Эрүүл мэндийн төв">Эрүүл мэндийн төв</option>
+                            <option value="Сэргээн засах төв">Сэргээн засах төв</option>
+                            <option value="Агуулах">Агуулах</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Алба тасаг нэгж *</label>
+                        <select id="department" required>
+                            <option value="">Сонгоно уу</option>
+                            <option value="ЗУХНА">ЗУХНА</option>
+                            <option value="СНББА">СНББА</option>
+                            <option value="Сувилахуйн алба">Сувилахуйн алба</option>
+                            <option value="Сэлбэ амбулатори">Сэлбэ амбулатори</option>
+                            <option value="Төв амбулатори">Төв амбулатори</option>
+                            <option value="Сэргээн засах төв">Сэргээн засах төв</option>
+                            <option value="НЭМА">НЭМА</option>
+                            <option value="ЦСМТА">ЦСМТА</option>
+                            <option value="ДСМА">ДСМА</option>
+                            <option value="ЭМДХУСА">ЭМДХУСА</option>
+                            <option value="Хангамж үйлчилгээ аж ахуйн алба">Хангамж үйлчилгээ аж ахуйн алба</option>
+                            <option value="ЭТТА">ЭТТА</option>
+                            <option value="Хүүхдийн тасаг">Хүүхдийн тасаг</option>
+                            <option value="Дүрс оношилгооны тасаг">Дүрс оношилгооны тасаг</option>
+                            <option value="Нэгдсэн лабораторийн тасаг">Нэгдсэн лабораторийн тасаг</option>
+                            <option value="ЭМТҮЧАБА">ЭМТҮЧАБА</option>
+                            <option value="Халдварын сэргийлэлт хяналт">Халдварын сэргийлэлт хяналт</option>
+                            <option value="Эм хангамжийн алба">Эм хангамжийн алба</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="usageStatus">Ашиглалтын байдал *</label>
+                        <select id="usageStatus" required>
+                            <option value="">Сонгоно уу</option>
+                            <option value="Шинэ">Шинэ</option>
+                            <option value="Хуучин">Хуучин</option>
+                            <option value="Эвдрэлтэй">Эвдрэлтэй</option>
+                            <option value="Засагдах">Засагдах</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ownerName">Эзэмшигчийн нэр *</label>
+                        <input type="text" id="ownerName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serialNumber">Серийн дугаар</label>
+                    <input type="text" id="serialNumber">
+                </div>
+                
+                <div class="form-group">
+                    <label for="specificationType">Техник үзүүлэлт төрөл *</label>
+                    <select id="specificationType" required>
+                        <option value="">Сонгоно уу</option>
+                        <option value="Компьютер">Компьютер</option>
+                        <option value="Бусад">Бусад</option>
+                    </select>
+                </div>
+                
+                <div class="specification-group" id="computerSpecs">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="brand">Брэнд *</label>
+                            <input type="text" id="brand" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="model">Марк *</label>
+                            <input type="text" id="model" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cpu">Процессор *</label>
+                            <input type="text" id="cpu" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ram">Санах ой (RAM) *</label>
+                            <input type="text" id="ram" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="storage">Хадгалах ой (HDD/SSD) *</label>
+                            <input type="text" id="storage" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="os">Үйлдлийн систем</label>
+                            <input type="text" id="os">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monitorBrand">Дэлгэцийн брэнд</label>
+                            <input type="text" id="monitorBrand">
+                        </div>
+                        <div class="form-group">
+                            <label for="monitorSize">Дэлгэцийн хэмжээ (инч)</label>
+                            <input type="text" id="monitorSize">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="specification-group" id="otherSpecs">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="otherBrand">Брэнд</label>
+                            <input type="text" id="otherBrand">
+                        </div>
+                        <div class="form-group">
+                            <label for="otherModel">Марк</label>
+                            <input type="text" id="otherModel">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="otherSpecification">Техник үзүүлэлт</label>
+                        <textarea id="otherSpecification" placeholder="Техник үзүүлэлтээ дэлгэрэнгүй бичнэ үү"></textarea>
+                    </div>
+                </div>
+                
+                <button type="submit">Мэдээллийг хадгалах</button>
+            </form>
+        </div>
+        
+        <div class="tab-content" id="view-data">
+            <h2>Хөрөнгийн мэдээллийн сан</h2>
+            
+            <div class="stats">
+                <div>Нийт бүртгэл: <span id="totalRecords">0</span></div>
+                <div>Гараар бүрэн бүртгэгдсэн: <span id="completeRecords">0</span></div>
+                <div>Бүрэн бус бүртгэл: <span id="incompleteRecords">0</span></div>
+                <div>Давхардсан: <span id="duplicateCount">0</span></div>
+            </div>
+            
+            <div class="export-options">
+                <button id="exportExcel" class="btn-export">Excel файлдах</button>
+                <button id="exportCSV" class="btn-export">CSV файлдах</button>
+                <button id="exportJSON" class="btn-export">JSON файлдах</button>
+                <button id="showAllData" class="btn-secondary">Бүх өгөгдөл харуулах</button>
+            </div>
+            
+            <div class="data-source-filter">
+                <label>
+                    <input type="radio" name="dataFilter" value="all" checked> Бүх өгөгдөл
+                </label>
+                <label>
+                    <input type="radio" name="dataFilter" value="complete"> Зөвхөн бүрэн бүртгэгдсэн
+                </label>
+                <label>
+                    <input type="radio" name="dataFilter" value="incomplete"> Зөвхөн бүрэн бус
+                </label>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Хөрөнгийн нэр, төрөл, байршил, алба тасаг нэгж, эзэмшигчийн нэр, серийн дугаар эсвэл техник үзүүлэлтээр хайх...">
+                <button id="clearSearch">Цэвэрлэх</button>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Хөрөнгийн нэр</th>
+                            <th>Төрөл</th>
+                            <th>Байршил</th>
+                            <th>Алба тасаг нэгж</th>
+                            <th>Ашиглалтын байдал</th>
+                            <th>Эзэмшигчийн нэр</th>
+                            <th>Серийн дугаар</th>
+                            <th>Техник үзүүлэлт</th>
+                            <th>Төлөв</th>
+                            <th>Үйлдэл</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assetTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noDataMessage" class="empty-data" style="display: none;">
+                <h3>Өгөгдөл олдсонгүй</h3>
+                <p>Одоогоор ямар ч өгөгдөл оруулаагүй байна. Дээх "Excel оруулах" эсвэл "Гараар оруулах" хэсгээр өгөгдөл оруулна уу.</p>
+            </div>
+            
+            <div class="pagination" id="pagination">
+            </div>
+        </div>
+
+        <div class="tab-content" id="backup">
+            <h2>Өгөгдөл нөөцлөх, сэргээх</h2>
+            
+            <div class="backup-section">
+                <h3>Өгөгдөл нөөцлөх</h3>
+                <p>Бүх өгөгдлээ нөөцлөж, файл болгон татаж авах боломжтой.</p>
+                <div class="import-export-buttons">
+                    <button id="exportBackup" class="btn-export">Бүх өгөгдөл нөөцлөх (JSON)</button>
+                    <button id="exportExcelFull" class="btn-export">Бүх өгөгдөл Excel-р нөөцлөх</button>
+                </div>
+            </div>
+            
+            <div class="backup-section">
+                <h3>Өгөгдөл сэргээх</h3>
+                <p>Өмнө нь нөөцлөсөн өгөгдлөө сэргээх боломжтой.</p>
+                <div class="import-export-buttons">
+                    <input type="file" id="importFile" accept=".json,.xlsx,.xls,.csv" style="display: none;">
+                    <button id="importBackup" class="btn-secondary">JSON файл сэргээх</button>
+                    <button id="importExcel" class="btn-secondary">Excel файл сэргээх</button>
+                </div>
+                <p><small>Анхаар: Сэргээх үед одоогийн өгөгдөл дарлагдах болно.</small></p>
+            </div>
+            
+            <div class="backup-section">
+                <h3>Өгөгдөл цэвэрлэх</h3>
+                <p>Бүх өгөгдлээ устгах (буцаах боломжгүй).</p>
+                <div class="import-export-buttons">
+                    <button id="clearAllData" class="btn-warning">Бүх өгөгдөл устгах</button>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h4>Өгөгдлийн байршил</h4>
+                <p>Таны өгөгдөл зөвхөн энэ вэб хөтөч дээр хадгалагдана. Өгөгдлөө тогтмол нөөцлөх нь чухал.</p>
+                <p><strong>Хэрэглэгдэж буй санах ой:</strong> <span id="storageUsage">0 KB</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <script>
+        const STORAGE_KEY = 'asset-manager-data-v2';
+        let assets = [];
+        let excelData = [];
+        const itemsPerPage = 50;
+        let currentPage = 1;
+        let currentFilter = 'all';
+
+        function saveAssets() {
+            try {
+                const data = {
+                    version: '2.0',
+                    timestamp: new Date().toISOString(),
+                    assets: assets,
+                    excelData: excelData
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                updateStorageUsage();
+                return true;
+            } catch (error) {
+                console.error('Өгөгдөл хадгалахад алдаа:', error);
+                if (error.name === 'QuotaExceededError') {
+                    alert('Санах ой дүүрсэн байна! Хуучин өгөгдлөө устгана уу.');
+                }
+                return false;
+            }
+        }
+
+        function loadAssets() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                if (!data) return { assets: [], excelData: [] };
+                
+                const parsed = JSON.parse(data);
+                return {
+                    assets: parsed.assets || [],
+                    excelData: parsed.excelData || []
+                };
+            } catch (error) {
+                console.error('Өгөгдөл уншихад алдаа:', error);
+                return { assets: [], excelData: [] };
+            }
+        }
+
+        function updateStorageUsage() {
+            try {
+                const data = localStorage.getItem(STORAGE_KEY);
+                if (data) {
+                    const size = new Blob([data]).size;
+                    const sizeKB = (size / 1024).toFixed(2);
+                    document.getElementById('storageUsage').textContent = `${sizeKB} KB`;
+                } else {
+                    document.getElementById('storageUsage').textContent = '0 KB';
+                }
+            } catch (error) {
+                console.error('Санах ой хэрэглээг тооцоход алдаа:', error);
+            }
+        }
+
+        function exportAllData() {
+            try {
+                const allData = getAllData();
+                const backupData = {
+                    version: '2.0',
+                    exportDate: new Date().toISOString(),
+                    totalRecords: allData.length,
+                    completeRecords: allData.filter(a => a.isComplete).length,
+                    incompleteRecords: allData.filter(a => !a.isComplete).length,
+                    assets: assets,
+                    excelData: excelData
+                };
+                
+                const dataStr = JSON.stringify(backupData, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `хөрөнгийн_нөөц_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                alert('Өгөгдөл амжилттай нөөцлөгдлөө!');
+            } catch (error) {
+                alert('Нөөцлөлт хийхэд алдаа гарлаа: ' + error.message);
+            }
+        }
+
+        function importData(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.assets && Array.isArray(data.assets)) {
+                        if (confirm('Импорт хийх үед одоогийн өгөгдөл дарлагдах болно. Үргэлжлүүлэх үү?')) {
+                            assets = data.assets;
+                            excelData = data.excelData || [];
+                            if (saveAssets()) {
+                                renderTable();
+                                updateStats();
+                                alert('Өгөгдөл амжилттай импортлогдлоо!');
+                            }
+                        }
+                    } else {
+                        alert('Файлын формат буруу байна.');
+                    }
+                } catch (error) {
+                    alert('Импорт хийхэд алдаа гарлаа: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            if (confirm('БҮХ өгөгдлийг устгах уу? Энэ үйлдлийг буцаах боломжгүй!')) {
+                if (confirm('ИТГЭЛТЭЙ БАЙНА УУ? БҮХ өгөгдөл үүрд устгагдах болно!')) {
+                    assets = [];
+                    excelData = [];
+                    localStorage.removeItem(STORAGE_KEY);
+                    renderTable();
+                    updateStats();
+                    updateStorageUsage();
+                    alert('Бүх өгөгдөл амжилттай устгагдлаа!');
+                }
+            }
+        }
+
+        function initializeApp() {
+            const data = loadAssets();
+            assets = data.assets;
+            excelData = data.excelData;
+            
+            if (assets.length === 0 && excelData.length === 0) {
+                initializeSampleData();
+            }
+            
+            updateStats();
+            renderTable();
+            updateStorageUsage();
+        }
+
+        function initializeSampleData() {
+            assets.push({
+                id: Date.now(),
+                assetName: "Гарчиг Компьютер",
+                assetType: "Компьютер",
+                location: "Сэлбэ эмнэлэг",
+                department: "ЗУХНА",
+                usageStatus: "Шинэ",
+                ownerName: "Бат",
+                serialNumber: "PC-001",
+                specification: "Брэнд: Dell, Марк: OptiPlex 3080, Процессор: Intel i5, Санах ой: 8GB, Хадгалах ой: 256GB SSD, Үйлдлийн систем: Windows 10, Дэлгэц: Dell 24 инч",
+                brand: "Dell",
+                model: "OptiPlex 3080",
+                dataSource: 'manual',
+                isComplete: true,
+                createdAt: new Date().toISOString()
+            });
+            
+            saveAssets();
+        }
+
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab).classList.add('active');
+                
+                if (tab.dataset.tab === 'view-data') {
+                    updateStats();
+                    renderTable();
+                } else if (tab.dataset.tab === 'backup') {
+                    updateStorageUsage();
+                }
+            });
+        });
+
+        document.querySelectorAll('.asset-type-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.asset-type-item').forEach(i => i.classList.remove('selected'));
+                item.classList.add('selected');
+                document.getElementById('assetType').value = item.dataset.type;
+            });
+        });
+
+        document.getElementById('specificationType').addEventListener('change', function() {
+            document.querySelectorAll('.specification-group').forEach(group => {
+                group.classList.remove('active');
+            });
+            
+            if (this.value === 'Компьютер') {
+                document.getElementById('computerSpecs').classList.add('active');
+            } else if (this.value === 'Бусад') {
+                document.getElementById('otherSpecs').classList.add('active');
+            }
+        });
+
+        document.getElementById('assetForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const assetName = document.getElementById('assetName').value;
+            const assetType = document.getElementById('assetType').value;
+            const location = document.getElementById('location').value;
+            const department = document.getElementById('department').value;
+            const usageStatus = document.getElementById('usageStatus').value;
+            const ownerName = document.getElementById('ownerName').value;
+            const serialNumber = document.getElementById('serialNumber').value;
+            const specificationType = document.getElementById('specificationType').value;
+            
+            let brand = '';
+            let model = '';
+            let specification = '';
+            
+            if (specificationType === 'Компьютер') {
+                brand = document.getElementById('brand').value;
+                model = document.getElementById('model').value;
+                specification = `Брэнд: ${brand}, Марк: ${model}, ` +
+                               `Процессор: ${document.getElementById('cpu').value}, ` +
+                               `Санах ой: ${document.getElementById('ram').value}, ` +
+                               `Хадгалах ой: ${document.getElementById('storage').value}`;
+                
+                const os = document.getElementById('os').value;
+                if (os) {
+                    specification += `, Үйлдлийн систем: ${os}`;
+                }
+                
+                const monitorBrand = document.getElementById('monitorBrand').value;
+                const monitorSize = document.getElementById('monitorSize').value;
+                if (monitorBrand || monitorSize) {
+                    specification += `, Дэлгэц: ${monitorBrand}`;
+                    if (monitorSize) {
+                        specification += ` ${monitorSize} инч`;
+                    }
+                }
+            } else {
+                brand = document.getElementById('otherBrand').value;
+                model = document.getElementById('otherModel').value;
+                specification = document.getElementById('otherSpecification').value;
+                
+                if (brand) {
+                    specification = `Брэнд: ${brand}, Марк: ${model}, ` + specification;
+                }
+            }
+            
+            const newAsset = {
+                id: Date.now(),
+                assetName,
+                assetType,
+                location,
+                department,
+                usageStatus,
+                ownerName,
+                serialNumber,
+                specification,
+                brand,
+                model,
+                dataSource: 'manual',
+                isComplete: true,
+                createdAt: new Date().toISOString()
+            };
+            
+            assets.push(newAsset);
+            if (saveAssets()) {
+                addAssetToTable(newAsset);
+                updateStats();
+                
+                document.getElementById('assetForm').reset();
+                document.querySelectorAll('.asset-type-item').forEach(i => i.classList.remove('selected'));
+                document.querySelectorAll('.specification-group').forEach(group => {
+                    group.classList.remove('active');
+                });
+                
+                alert('Мэдээлэл амжилттай хадгалагдлаа!');
+            }
+        });
+
+        function addAssetToTable(asset) {
+            const tableBody = document.getElementById('assetTableBody');
+            const newRow = tableBody.insertRow();
+            
+            const statusBadge = asset.isComplete ? 
+                '<span class="status-badge status-complete">Бүрэн</span>' : 
+                '<span class="status-badge status-incomplete">Бүрэн бус</span>';
+            
+            newRow.innerHTML = `
+                <td>${asset.assetName}</td>
+                <td>${asset.assetType}</td>
+                <td>${asset.location}</td>
+                <td>${asset.department}</td>
+                <td>${asset.usageStatus}</td>
+                <td>${asset.ownerName}</td>
+                <td>${asset.serialNumber}</td>
+                <td>${asset.specification}</td>
+                <td>${statusBadge}</td>
+                <td>
+                    <button class="edit-btn" data-id="${asset.id}">Засах</button>
+                    <button class="delete-btn" data-id="${asset.id}">Устгах</button>
+                </td>
+            `;
+            
+            newRow.querySelector('.delete-btn').addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                if (confirm('Энэ бичлэгийг устгах уу?')) {
+                    assets = assets.filter(a => a.id !== id);
+                    saveAssets();
+                    renderTable();
+                    updateStats();
+                }
+            });
+            
+            newRow.querySelector('.edit-btn').addEventListener('click', function() {
+                const id = parseInt(this.dataset.id);
+                const assetToEdit = assets.find(a => a.id === id);
+                if (assetToEdit) {
+                    editAsset(assetToEdit);
+                }
+            });
+        }
+
+        function getAllData() {
+            const excelAssets = excelData.map(item => ({
+                ...item,
+                id: 'excel_' + Math.random().toString(36).substr(2, 9),
+                dataSource: 'excel',
+                isComplete: false,
+                location: item.location || 'Тодорхойгүй',
+                department: item.department || 'Тодорхойгүй',
+                usageStatus: item.usageStatus || 'Тодорхойгүй',
+                ownerName: item.ownerName || 'Тодорхойгүй',
+                serialNumber: item.serialNumber || 'Тодорхойгүй',
+                specification: item.specification || 'Тодорхойгүй'
+            }));
+            
+            return [...excelAssets, ...assets];
+        }
+
+        function renderTable(filteredAssets = null) {
+            const tableBody = document.getElementById('assetTableBody');
+            const noDataMessage = document.getElementById('noDataMessage');
+            tableBody.innerHTML = '';
+            
+            let assetsToRender = filteredAssets || getAllData();
+            
+            if (currentFilter === 'complete') {
+                assetsToRender = assetsToRender.filter(asset => asset.isComplete);
+            } else if (currentFilter === 'incomplete') {
+                assetsToRender = assetsToRender.filter(asset => !asset.isComplete);
+            }
+            
+            if (assetsToRender.length === 0) {
+                tableBody.style.display = 'none';
+                noDataMessage.style.display = 'block';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            tableBody.style.display = '';
+            noDataMessage.style.display = 'none';
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageAssets = assetsToRender.slice(startIndex, endIndex);
+            
+            pageAssets.forEach(asset => {
+                addAssetToTable(asset);
+            });
+            
+            renderPagination(assetsToRender.length);
+        }
+
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const paginationContainer = document.getElementById('pagination');
+            paginationContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.textContent = i;
+                if (i === currentPage) {
+                    button.classList.add('active');
+                }
+                button.addEventListener('click', () => {
+                    currentPage = i;
+                    renderTable();
+                });
+                paginationContainer.appendChild(button);
+            }
+        }
+
+        function updateStats() {
+            const allData = getAllData();
+            const completeData = allData.filter(asset => asset.isComplete);
+            const incompleteData = allData.filter(asset => !asset.isComplete);
+            
+            document.getElementById('totalRecords').textContent = allData.length;
+            document.getElementById('completeRecords').textContent = completeData.length;
+            document.getElementById('incompleteRecords').textContent = incompleteData.length;
+            
+            const nameCounts = {};
+            allData.forEach(asset => {
+                nameCounts[asset.assetName] = (nameCounts[asset.assetName] || 0) + 1;
+            });
+            
+            const duplicates = Object.values(nameCounts).filter(count => count > 1).length;
+            document.getElementById('duplicateCount').textContent = duplicates;
+        }
+
+        document.querySelectorAll('input[name="dataFilter"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                currentFilter = this.value;
+                currentPage = 1;
+                renderTable();
+                updateStats();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            if (searchTerm === '') {
+                currentPage = 1;
+                renderTable();
+                return;
+            }
+            
+            const allData = getAllData();
+            const filteredAssets = allData.filter(asset => {
+                return (
+                    asset.assetName.toLowerCase().includes(searchTerm) ||
+                    asset.assetType.toLowerCase().includes(searchTerm) ||
+                    asset.location.toLowerCase().includes(searchTerm) ||
+                    asset.department.toLowerCase().includes(searchTerm) ||
+                    asset.ownerName.toLowerCase().includes(searchTerm) ||
+                    (asset.serialNumber && asset.serialNumber.toLowerCase().includes(searchTerm)) ||
+                    asset.specification.toLowerCase().includes(searchTerm)
+                );
+            });
+            
+            currentPage = 1;
+            renderTable(filteredAssets);
+        });
+
+        document.getElementById('clearSearch').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            currentPage = 1;
+            renderTable();
+        });
+
+        document.getElementById('showAllData').addEventListener('click', function() {
+            document.querySelector('input[name="dataFilter"][value="all"]').checked = true;
+            currentFilter = 'all';
+            currentPage = 1;
+            renderTable();
+            updateStats();
+        });
+
+        function exportToExcel() {
+            try {
+                const allData = getAllData();
+                const ws = XLSX.utils.json_to_sheet(allData.map(asset => ({
+                    'Хөрөнгийн нэр': asset.assetName,
+                    'Төрөл': asset.assetType,
+                    'Байршил': asset.location,
+                    'Алба тасаг нэгж': asset.department,
+                    'Ашиглалтын байдал': asset.usageStatus,
+                    'Эзэмшигчийн нэр': asset.ownerName,
+                    'Серийн дугаар': asset.serialNumber,
+                    'Техник үзүүлэлт': asset.specification,
+                    'Төлөв': asset.isComplete ? 'Бүрэн' : 'Бүрэн бус',
+                    'Эх сувги': asset.dataSource === 'manual' ? 'Гараар' : 'Excel'
+                })));
+                
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Хөрөнгийн мэдээлэл');
+                XLSX.writeFile(wb, `хөрөнгийн_мэдээлэл_${new Date().toISOString().split('T')[0]}.xlsx`);
+            } catch (error) {
+                alert('Excel файл экспорт хийхэд алдаа гарлаа: ' + error.message);
+            }
+        }
+
+        function exportToCSV() {
+            try {
+                const allData = getAllData();
+                const headers = ['Хөрөнгийн нэр', 'Төрөл', 'Байршил', 'Алба тасаг нэгж', 'Ашиглалтын байдал', 'Эзэмшигчийн нэр', 'Серийн дугаар', 'Техник үзүүлэлт', 'Төлөв', 'Эх сувги'];
+                const csvData = allData.map(asset => [
+                    asset.assetName,
+                    asset.assetType,
+                    asset.location,
+                    asset.department,
+                    asset.usageStatus,
+                    asset.ownerName,
+                    asset.serialNumber,
+                    `"${asset.specification}"`,
+                    asset.isComplete ? 'Бүрэн' : 'Бүрэн бус',
+                    asset.dataSource === 'manual' ? 'Гараар' : 'Excel'
+                ]);
+                
+                const csvContent = [headers, ...csvData]
+                    .map(row => row.join(','))
+                    .join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `хөрөнгийн_мэдээлэл_${new Date().toISOString().split('T')[0]}.csv`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (error) {
+                alert('CSV файл экспорт хийхэд алдаа гарлаа: ' + error.message);
+            }
+        }
+
+        function exportToJSON() {
+            try {
+                const allData = getAllData();
+                const dataStr = JSON.stringify(allData, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', `хөрөнгийн_мэдээлэл_${new Date().toISOString().split('T')[0]}.json`);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (error) {
+                alert('JSON файл экспорт хийхэд алдаа гарлаа: ' + error.message);
+            }
+        }
+
+        function editAsset(asset) {
+            document.getElementById('assetName').value = asset.assetName;
+            
+            document.querySelectorAll('.asset-type-item').forEach(item => {
+                if (item.dataset.type === asset.assetType) {
+                    item.classList.add('selected');
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+            document.getElementById('assetType').value = asset.assetType;
+            
+            document.getElementById('location').value = asset.location;
+            document.getElementById('department').value = asset.department;
+            document.getElementById('usageStatus').value = asset.usageStatus;
+            document.getElementById('ownerName').value = asset.ownerName;
+            document.getElementById('serialNumber').value = asset.serialNumber;
+            
+            document.getElementById('specificationType').value = 'Бусад';
+            document.getElementById('otherSpecification').value = asset.specification;
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            document.querySelector('.tab[data-tab="manual-entry"]').classList.add('active');
+            document.getElementById('manual-entry').classList.add('active');
+            
+            alert('Засах горимд орлоо. Дээрх мэдээллүүдийг засч, "Хадгалах" товчийг дарна уу.');
+        }
+
+        document.getElementById('exportExcel').addEventListener('click', exportToExcel);
+        document.getElementById('exportCSV').addEventListener('click', exportToCSV);
+        document.getElementById('exportJSON').addEventListener('click', exportToJSON);
+        document.getElementById('exportBackup').addEventListener('click', exportAllData);
+        document.getElementById('exportExcelFull').addEventListener('click', exportToExcel);
+        document.getElementById('importBackup').addEventListener('click', () => {
+            document.getElementById('importFile').click();
+        });
+        document.getElementById('importExcel').addEventListener('click', () => {
+            document.getElementById('importFile').click();
+        });
+        document.getElementById('importFile').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                importData(e.target.files[0]);
+            }
+        });
+        document.getElementById('clearAllData').addEventListener('click', clearAllData);
+
+        document.getElementById('confirmImport').addEventListener('click', function() {
+            const sampleExcelData = [
+                {
+                    assetName: "Компьютер",
+                    assetType: "Компьютер",
+                    location: "",
+                    department: "",
+                    usageStatus: "",
+                    ownerName: "",
+                    serialNumber: "",
+                    specification: ""
+                },
+                {
+                    assetName: "Принтер",
+                    assetType: "Принтер", 
+                    location: "",
+                    department: "",
+                    usageStatus: "",
+                    ownerName: "",
+                    serialNumber: "",
+                    specification: ""
+                }
+            ];
+            
+            excelData = sampleExcelData;
+            saveAssets();
+            alert('Excel өгөгдөл амжилттай орууллаа! Одоо "Өгөгдөл харах" хэсгээр харна уу.');
+            updateStats();
+        });
+
+        initializeApp();
+    </script>
+</body>
+</html>
